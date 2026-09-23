@@ -6,7 +6,7 @@ export CSCRATCH=/cscratch/$USER
 
 
 # Conda Envrionments
-alias ips_env='module load python && conda activate /global/common/software/atom/perlmutter/cesol/conda/dev'
+alias ips_env='module load python && conda activate /global/common/software/atom/perlmutter/cesol/conda/prerelease'
 alias hermes_env='module load python && conda activate /global/cfs/cdirs/m3747/patxi/conda-envs/hermes/'
 
 # Dir. Locations
