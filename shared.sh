@@ -47,7 +47,16 @@ command -v btop   &>/dev/null && alias top='btop'
 # MATE-detection exec in .zshrc hands off zsh -> bash) -- ask the running
 # process directly instead. ps -o comm= can carry a login-shell leading
 # "-" (macOS does; Linux's /proc-backed comm usually doesn't), strip it.
-command -v zoxide &>/dev/null && eval "$(zoxide init "$(ps -p $$ -o comm= | sed 's/^-//')")"
+#
+# Only for interactive shells: scripts that source this file (e.g. NERSC's
+# `take`) run with comm=<script name>, which made `zoxide init take` fail.
+if [[ $- == *i* ]] && command -v zoxide &>/dev/null; then
+    _zoxide_shell="$(ps -p $$ -o comm= | sed 's/^-//')"
+    case "$_zoxide_shell" in
+        bash|zsh) eval "$(zoxide init "$_zoxide_shell")" ;;
+    esac
+    unset _zoxide_shell
+fi
 
 # --- juliaup -------------------------------------------------------------
 if [ -d "$HOME/.juliaup/bin" ]; then
