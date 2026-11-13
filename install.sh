@@ -18,6 +18,23 @@ link() {
     echo "linked $1"
 }
 
+if [ "${1:-}" = "--aliases" ]; then
+    # Minimal mode for clusters (cybele, omega, somega): keep the system's default
+    # .bashrc/.bash_profile/prompt, only source a plain aliases file from this repo.
+    # Nothing is symlinked, replaced, or installed.
+    BASHRC="$HOME/.bashrc"
+    touch "$BASHRC"
+    if grep -q "dotfiles/aliases-basic.sh" "$BASHRC"; then
+        echo "aliases already hooked into ~/.bashrc"
+    else
+        printf '\n[ -f ~/dotfiles/aliases-basic.sh ] && . ~/dotfiles/aliases-basic.sh\n' >> "$BASHRC"
+        echo "added aliases-basic.sh hook to ~/.bashrc"
+    fi
+    echo ""
+    echo "Done! Run: source ~/.bashrc"
+    exit 0
+fi
+
 link .zshrc
 link .p10k.zsh
 link .zprofile
