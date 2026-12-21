@@ -14,14 +14,14 @@ alias src="source ~/.bashrc"
 # !! Contents within this block are managed by juliaup !!
 
 case ":$PATH:" in
-    *:/Users/patxi/.juliaup/bin:*)
+    *:"${HOME}/.juliaup/bin":*)
         ;;
 
     *)
-        export PATH=/Users/patxi/.juliaup/bin${PATH:+:${PATH}}
+        export PATH="${HOME}/.juliaup/bin"${PATH:+:${PATH}}
         ;;
 esac
 # Tab completion for juliaup and julia channel selection
-[ -f "/Users/patxi/.julia/juliaup/completions/bash.sh" ] && source "/Users/patxi/.julia/juliaup/completions/bash.sh"
+[ -f "${HOME}/.julia/juliaup/completions/bash.sh" ] && source "${HOME}/.julia/juliaup/completions/bash.sh"
 
 # <<< juliaup initialize <<<

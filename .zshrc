@@ -56,9 +56,9 @@ alias src="source ~/.zshrc"
 
 # !! Contents within this block are managed by juliaup !!
 
-path=('/Users/patxi/.juliaup/bin' $path)
+path=("${HOME}/.juliaup/bin" $path)
 export PATH
 # Tab completion for juliaup and julia channel selection
-[ -f "/Users/patxi/.julia/juliaup/completions/zsh.zsh" ] && source "/Users/patxi/.julia/juliaup/completions/zsh.zsh"
+[ -f "${HOME}/.julia/juliaup/completions/zsh.zsh" ] && source "${HOME}/.julia/juliaup/completions/zsh.zsh"
 
 # <<< juliaup initialize <<<
