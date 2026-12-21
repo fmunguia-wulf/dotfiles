@@ -52,7 +52,7 @@ if [ "$(uname)" = "Darwin" ]; then
     if command -v brew &>/dev/null; then
         echo ""
         echo "Installing CLI tools..."
-        brew install fzf eza bat ripgrep btop zoxide powerlevel10k neovim
+        brew install fzf eza bat ripgrep btop zoxide powerlevel10k neovim tree-sitter-cli fd
     fi
 elif command -v fc-cache &>/dev/null; then
     # Linux desktop (Cybele via NoMachine, etc.) -- headless cluster nodes
@@ -68,4 +68,4 @@ echo ""
 echo "Done! Restart your terminal."
 echo ""
 echo "For Neovim setup:"
-echo "git clone https://github.com/fmunguia-wulf/kickstart.nvim.git ~/.config/nvim"
+echo "git clone -b dev https://github.com/fmunguia-wulf/kickstart.nvim.git ~/.config/nvim"
