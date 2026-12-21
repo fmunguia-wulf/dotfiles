@@ -43,7 +43,8 @@ export GACODE_ROOT=$HOME/src/gacode
 # version, since `brew upgrade gcc` bumps the versioned binary name.
 if command -v brew &>/dev/null; then
     __brew_prefix="$(brew --prefix)"
-    __gcc_bin=$(ls -1 "$__brew_prefix"/bin/gcc-[0-9]* 2>/dev/null | grep -Ev -- '-ar-|-nm-|-ranlib-' | sort -V | tail -1)
+    # (N): no error when gcc isn't installed. command: skip the grep->rg alias.
+    __gcc_bin=$(printf '%s\n' "$__brew_prefix"/bin/gcc-[0-9]*(N) | command grep -Ev -- '-ar-|-nm-|-ranlib-' | sort -V | tail -1)
     if [ -n "$__gcc_bin" ]; then
         __gcc_version="${__gcc_bin##*-}"
         export CC="$__gcc_bin"
